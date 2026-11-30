@@ -187,7 +187,7 @@ test.describe('OpenFin8 Lifecycle - the recipient journey (provider-side prereqs
   // Bank8:Admin - Ben (staff SSO) creates ledger products
   // ═══════════════════════════════════════════════════════════════════════
 
-  test('1. Ben creates ledger products via Bank8:Admin (provider-side prerequisite)', async () => {
+  test('1. Ben creates ledger products via Bank8:Admin (provider-side prerequisite)', { annotation: { type: 'subtitle', description: 'A consent that is granted but exposes more than the customer agreed to is a data breach wearing the customer own signature.' } }, async () => {
     await maybePause(page, '1.');
     logStep('[lifecycle] 1 start: Ben signs in to Bank8:Admin via staff SSO and creates products');
 
@@ -467,7 +467,7 @@ test.describe('OpenFin8 Lifecycle - the recipient journey (provider-side prereqs
   // eBank - Alice (customer) signs up and opens accounts
   // ═══════════════════════════════════════════════════════════════════════
 
-  test('2. Alice signs up as iBank customer via eBank', async () => {
+  test('2. Alice signs up as iBank customer via eBank', { annotation: { type: 'subtitle', description: 'A consent that is granted but exposes more than the customer agreed to is a data breach wearing the customer own signature.' } }, async () => {
     await maybePause(page, '2.');
     logStep('[lifecycle] 2 start: Alice signs up as iBank customer');
     // meta emails come from the globalSetup that JUST ran in this process -
@@ -480,7 +480,7 @@ test.describe('OpenFin8 Lifecycle - the recipient journey (provider-side prereqs
     logStep(`[lifecycle] 2 done: Alice signed up: ${alice.email}`);
   });
 
-  test('3. Alice opens Checking, Savings, and Credit Card accounts', async () => {
+  test('3. Alice opens Checking, Savings, and Credit Card accounts', { annotation: { type: 'subtitle', description: 'A consent that is granted but exposes more than the customer agreed to is a data breach wearing the customer own signature.' } }, async () => {
     await maybePause(page, '3.');
     logStep('[lifecycle] 3 start: Alice signs in and opens 3 accounts');
     const alice = { email: meta.aliceEmail, password: Personas.alice.password! };
@@ -517,7 +517,7 @@ test.describe('OpenFin8 Lifecycle - the recipient journey (provider-side prereqs
   // eBank - Alice checks her accounts
   // ═══════════════════════════════════════════════════════════════════════
 
-  test('4. Alice signs in to eBank and checks her accounts', async () => {
+  test('4. Alice signs in to eBank and checks her accounts', { annotation: { type: 'subtitle', description: 'A consent that is granted but exposes more than the customer agreed to is a data breach wearing the customer own signature.' } }, async () => {
     await maybePause(page, '5.');
     logStep('[lifecycle] 4 start: Alice signs in to eBank and checks accounts');
 
@@ -576,7 +576,7 @@ test.describe('OpenFin8 Lifecycle - the recipient journey (provider-side prereqs
   // eOpenCA - Alice completes the FDX consent flow
   // ═══════════════════════════════════════════════════════════════════════
 
-  test('5. Alice signs up as eOpenCA customer and completes the consent flow', async () => {
+  test('5. Alice signs up as eOpenCA customer and completes the consent flow', { annotation: { type: 'subtitle', description: 'A consent that is granted but exposes more than the customer agreed to is a data breach wearing the customer own signature.' } }, async () => {
     await maybePause(page, '6.');
     logStep('[lifecycle] 5 start: Alice signs up at iOpenCA and completes FDX consent');
     const iopencaAppURL = `https://${meta.eopencaHostname}`;
@@ -787,7 +787,7 @@ test.describe('OpenFin8 Lifecycle - the recipient journey (provider-side prereqs
   // path end to end)
   // ═══════════════════════════════════════════════════════════════════════
 
-  test('6. Alice re-logs into eOpenCA and verifies her connected account information', async () => {
+  test('6. Alice re-logs into eOpenCA and verifies her connected account information', { annotation: { type: 'subtitle', description: 'A consent that is granted but exposes more than the customer agreed to is a data breach wearing the customer own signature.' } }, async () => {
     await maybePause(page, '6.');
     logStep('[lifecycle] 6 start: Alice signs out of eOpenCA, signs back in, and verifies account info');
     const iopencaAppURL = `https://${meta.eopencaHostname}`;
@@ -899,7 +899,7 @@ test.describe('OpenFin8 Lifecycle - the recipient journey (provider-side prereqs
   // revocation contract (a revoked consent stops serving data)
   // ═══════════════════════════════════════════════════════════════════════
 
-  test('7. the FDX recipient API surface: the consent-scoped accounts, the transactions read, and the revocation contract', async () => {
+  test('7. the FDX recipient API surface: the consent-scoped accounts, the transactions read, and the revocation contract', { annotation: { type: 'subtitle', description: 'A consent that is granted but exposes more than the customer agreed to is a data breach wearing the customer own signature.' } }, async () => {
     await maybePause(page, '7.');
     logStep('[lifecycle] 7 start: FDX recipient API coverage + the revocation contract');
     const bffBase = `https://bff.${meta.eopencaHostname}`;
